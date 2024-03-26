@@ -1,4 +1,4 @@
-# The /ItemShop endpoint
+# /ItemShop endpoint
 
 ```GET/id and GET```\
 returns a itemShop object or a list of them. 
