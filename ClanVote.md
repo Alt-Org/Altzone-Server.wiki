@@ -10,13 +10,20 @@
 ``shop_id: string`` The _id of the target shop. \
 ``_id: string`` _id identifier of the vote.
 
-## ``Get/_id`` and ``Get``
-Returns the clanvote object or a list of them.
+## ``GET``
 
-## ``Post`` and ``Put``
+### ``/ClanVote``
+Returns a list of ongoing votes.
+### ``/ClanVote/id``
+Returns the specified vote in the path.
 
-### ``POST`` 
-body contents. 
+
+## ``POST`` 
+
+### ``/clanvote``
+Creates a new vote with the body contents.
+
+### Body contents. 
 
 ``clan_id: string`` The clan voting. \
 ``itemToBuy_id: string`` The item _id received from the shop endpoint.\
@@ -24,8 +31,12 @@ body contents.
 ``shop_id: string`` The _id of the target shop.
 
 
-### ``PUT``
-body contents.
+## ``PUT``
+
+### ``/clanvote``
+Updates the vote in question
+
+### body contents.
 
 ``_id: string`` The _id of the vote.
 ``vote: boolean`` The vote of the player.
