@@ -38,6 +38,6 @@ Updates the vote in question
 
 ### body contents.
 
-``_id: string`` The _id of the vote.
-``vote: boolean`` The vote of the player.
+``_id: string`` The _id of the vote. \
+``vote: boolean`` The vote of the player. \
 ``player_id: string`` _id of the voter
