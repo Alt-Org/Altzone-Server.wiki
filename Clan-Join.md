@@ -27,7 +27,7 @@ allows you to join a clan immediately. if clan is private it stores the object a
 ``join_message: string ``Optional. required for joining private clans 
 
 
-## ``PUT/join``
+## ``PUT``
 
 ### ``/clan/join``
 Updates the specified joinRequest using body contents.
