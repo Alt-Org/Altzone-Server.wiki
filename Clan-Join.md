@@ -34,7 +34,8 @@ Updates the specified joinRequest using body contents.
 
 ### Body contents for Put 
 ``_id: string`` specify here the request to update. \
-``accepted:boolean`` ``true`` adds the requester to the clan. ``false`` rejects it. the request is deleted on update.
+``accepted:boolean`` ``true`` adds the requester to the clan. ``false`` rejects it. \
+the request is deleted on update.
 
 
 
