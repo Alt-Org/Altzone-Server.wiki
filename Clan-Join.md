@@ -37,6 +37,11 @@ Updates the specified joinRequest using body contents.
 ``accepted:boolean`` ``true`` adds the requester to the clan. ``false`` rejects it. \
 the request is deleted on update.
 
+## ``DELETE``
+
+### ``/Clan/join/player_id``
+removes the player from their current clan
+
 
 
 
