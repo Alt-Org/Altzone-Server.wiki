@@ -88,16 +88,35 @@ Status codes are used to indicate the response status or result of a request. Fo
 |------|---------|
 | 200  | Request succeeded |
 | 201  | Created successfully (for POST only) |
-| 204  | Request succeeded, without body |
+| 204  | Request succeeded, no body in response |
 | 400  | Bad request in general |
 | 401  | Not authenticated = no Authorization header provided (more on that later) |
 | 403  | Not authorized = no rights to perform the request |
 | 404  | Not found (for GET only) |
+| 409  | Field not unique (for POST and PUT only) |
 | 500  | Unexpected server error. Please add a new issue in the Issues tab about it |
 
 
 ### API errors
 
+The API might return errors as a response. These errors might arise as a result of wrong request or due to unexpected errors on API.
+
+The request errors can be divided into groups:
+
+1. Validation
+2. Field uniqueness
+3. Authentication and authorization
+4. Not found
+
+The validation errors arise, when some required field is not specified in the body or field data type is wrong. For example if for a new Clan name-field is not specified or its value is 23 instead of some string value, validation error will be returned. These errors can and should be avoided by validation before request is being sent.
+
+The field uniqueness errors happen, when the object with that field value already exists. For example the name-field of Clan must be unique, so in case if the Clan with name "clan1" already exists the error will be returned. These errors can not be avoided before request, however since all unique fields are predefined, such errors should be taken into account.
+
+The authentication is a process of identifying by whom request is being made, usually profile username or email is used for that. This error is rare and might happen when the user is not logged-in or his identifier is expired (more on that later), in this case the user should be asked to login to the system.
+
+The authorization is a process of identifying does the user has a permission for the request. It relies on the successful authentication, which determines who is logged-in. In this API the rule-based authorization approach is used. The API determine rules for each user individually, which provides more flexibility compared to role-based approach. The rules are predefined and errors related to authorization should be prevented, for example if user is not admin of the Clan and he can not delete the Clan, then the "Delete Clan"-button should not be displayed for the user. More on predefined rules later.
+
+Not found errors are simply errors, when nothing is found for the request. For example if there are no Clan objects created yet or if user is trying to delete Clan by non-existing _id. These errors are happening usually only on GET and DELETE requests. Such errors is not possible to prevent, but they should be taken into account, for example by showing a message to the user that no Clans are found.
 
 
 
