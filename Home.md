@@ -117,9 +117,3 @@ The authentication is a process of identifying by whom request is being made, us
 The authorization is a process of identifying does the user has a permission for the request. It relies on the successful authentication, which determines who is logged-in. In this API the rule-based authorization approach is used. The API determine rules for each user individually, which provides more flexibility compared to role-based approach. The rules are predefined and errors related to authorization should be prevented, for example if user is not admin of the Clan and he can not delete the Clan, then the "Delete Clan"-button should not be displayed for the user. More on predefined rules later.
 
 Not found errors are simply errors, when nothing is found for the request. For example if there are no Clan objects created yet or if user is trying to delete Clan by non-existing _id. These errors are happening usually only on GET and DELETE requests. Such errors is not possible to prevent, but they should be taken into account, for example by showing a message to the user that no Clans are found.
-
-
-
-
-
-
