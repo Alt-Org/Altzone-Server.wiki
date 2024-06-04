@@ -1,6 +1,3 @@
-# This is the wiki for the Altzone REST API. 
-
-
 ## Intro to API
 
 
