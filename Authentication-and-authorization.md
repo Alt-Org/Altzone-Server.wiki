@@ -1,5 +1,3 @@
-# Authentication and authorization
-
 ## Authentication
 The authentication is a process of identifying by whom request is being made. In this API the profile username identifies the logged-in user.
 
