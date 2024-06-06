@@ -97,7 +97,7 @@ In this API, the rule-based authorization approach is used. The API determines r
 
 Notice that not all endpoints have rules, and existing rules are meant to be as simple as possible. For example, a logged-in user can modify only his own Profile information, but not others'. Following such rules is simple in the UI since the profile page usually contains the logged-in user's information only, and the user cannot change another Profile's data accidentally. However, some permission errors, as mentioned earlier, can be harder to prevent and require hiding or disabling UI elements.
 
-These rules determine permissions based on the username (who), resource (Clan, Player etc.) and action (CRUD operations). Different libraries can help to abstract and decouple rules from the primary code. For example, the CASL library can be used for TypeScript, and Casbin for both C# and TypeScript languages.
+These rules determine permissions based on the username (who), resource (Clan, Player etc.) and action (CRUD operations). Different libraries can help to abstract and decouple rules from the primary code. For example, the CASL library can be used for TS, and Casbin for both C# and TS languages.
 
 The authorization rules used on the API side (if any) can be found in the Swagger description for each endpoint separately.
 
