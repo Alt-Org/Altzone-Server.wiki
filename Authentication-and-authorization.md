@@ -3,18 +3,19 @@ Authentication is the process of identifying who is making a request. In this AP
 
 
 ### Profile and Player collections
-In this API there are Profile and Player collections, which both contains user's data, but they have different purpose. 
+In this API, there are Profile and Player collections, which both contain user's data, but they have different purposes.
 
-The Profile contains user's real world information, such as username and password. It also can be extended in future to hold some sensitive personal data such as name, email, phone etc. This is why data from this collection should not be used inside the game or webpages except for example user profile page if such exists.
+The Profile contains user's real-world information, such as username and password. It can also be extended in the future to hold some sensitive personal data such as name, email, phone, etc. This is why data from this collection should not be used inside the game or on webpages except, for example, on the user profile page if such exists.
 
-The Player collection on the other hand can be used freely everywhere and data of it is not sensitive and can be shown to everyone.
+The Player collection, on the other hand, can be used freely everywhere, and its data is not sensitive and can be shown to everyone.
 
-In conclusion the Profile data: username and password is used for authentication only. The Player data is used everywhere else.
+In conclusion, the Profile data (username and password) is used for authentication only. The Player data is used everywhere else.
 
 
 ### Creating Profile
-In order to identify logged-in user by his username, Profile and Player objects for the user must be create first. As mentioned earlier, in this API there are Profile and Player collections both contain user's data. While it is possible to create a Profile without creating Player object, it is not recommended. Instead it is better to create both at once by sending POST request to /profile endpoint with following body:
+To identify the logged-in user by his username, Profile and Player objects for the user must be created first. As mentioned earlier, in this API there are Profile and Player collections, both containing user's data. While it is possible to create a Profile without creating a Player object, it is not recommended. Instead, it is better to create both at once by sending a POST request to the /profile endpoint with the following body:
 ```
+// POST to /profile
 {
   "username": "user1",       // unique username for logging-in
   "password": "password",    // string password for logging-in
@@ -86,4 +87,21 @@ public bool IsTokenExpired(long tokenExpires)
 ```
 
 Also, it is good to have a fallback mechanism for each request in case the 401 error is returned. For example, redirect the user to the login page.
+
+It is also worth mentioning that the typed-in user password should not be saved to the device memory, for example, for auto logging-in when the token expires. 
+
+### Authorization
+Authorization is the process of identifying whether the logged-in user has permission for the request. It relies on successful authentication, which determines who is logged in. If there is any problem with authentication, the 401 error will be returned first. Only if the API can identify the logged-in user will it authorize (or not) the user's request. If the user does not have permission, the 403 error will be returned.
+
+In this API, the rule-based authorization approach is used. The API determines rules for each user individually, providing more flexibility compared to the role-based approach. The rules are predefined, and errors related to authorization should be prevented. For example, if a user is not an admin of the Clan and cannot delete the Clan, then the "Delete Clan" button should not be displayed for the user.
+
+Notice that not all endpoints have rules, and existing rules are meant to be as simple as possible. For example, a logged-in user can modify only his own Profile information, but not others'. Following such rules is simple in the UI since the profile page usually contains the logged-in user's information only, and the user cannot change another Profile's data accidentally. However, some permission errors, as mentioned earlier, can be harder to prevent and require hiding or disabling UI elements.
+
+These rules determine permissions based on the username (who), resource (Clan, Player etc.) and action (CRUD operations). Different libraries can help to abstract and decouple rules from the primary code. For example, the CASL library can be used for TypeScript, and Casbin for both C# and TypeScript languages.
+
+The authorization rules used on the API side (if any) can be found in the Swagger description for each endpoint separately.
+
+
+
+
 
