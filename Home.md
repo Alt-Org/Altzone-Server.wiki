@@ -68,7 +68,7 @@ The REST is meant to be used with the HTTP protocol. This is one of the most use
 4. DELETE Deleting
 
 ### HTTP request structure
-There are two parts of HTTP protocol: headers and body.
+There are two parts of request and response in HTTP protocol: headers and body.
 
 Headers contain metadata used for proper data transition, security, or any custom data defined by the API. One header is a key-value pair, where the key must be unique and the value usually is a string or a number (not necessarily). For the HTTP request, not many headers must be defined manually by the programmer; usually, the library for HTTP requests handles a big part of them. However, the Content-Type header with the application/json value must be specified for all POST and PUT requests (requests with a body).
 
@@ -76,7 +76,23 @@ The body part is used for sending data to an API. For example, if one is creatin
 
 
 ### HTTP response structure
-The response structure is the same as the request. It also has headers and a body. On deletions, updates, and in some cases of errors, there will be no body sent.
+The response structure is the same as the request. It also has headers and a body. On deletions, updates, and in some cases of errors, there will be usually no body sent.
+
+
+### Parameters and queries
+The URL of request can contain parameters and queries. These are dynamic values of the URL, which are usually providing additional data for the requests.
+
+Parameter is a dynamic value on the end of the endpoint, but not after the query. For example /clan/651d5a500d067b29208403f7. Here on the end the Clan _id is added and if the GET request was made to that endpoint, the data about Clan with this _id is returned. In this API parameters are used only for specifying the _id of some object.
+
+Query is a dynamic value, which is used usually for additional settings of the response. The query always starts with the question mark and put at the very end of the URL. Notice that it can not be placed in the middle of URL even before parameter. The query is a key-value pairs string, where these pairs are separated with '&'.
+
+Examples of valid query string:
+1. /clan?limit=10           one pair
+2. /clan?limit=10&sort=name two pairs (separated by &)
+3. /clan?desc               one pair (desc has no value, used with boolean values: if specified => true, if not => false)
+4. /clan?desc=              also correct form of previous
+
+Notice that all values in pairs are strings, this means that there are no need of adding "- or '- or `-symbols as they are treated as part of the value. 
 
 
 ### HTTP status codes
