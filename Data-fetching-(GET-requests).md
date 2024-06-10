@@ -1,5 +1,5 @@
 ### How to fetch
-In order to fetch data, such as created Clans, registered Profiles and so on, the GET request can be done. In this API can be two types of the GET requests:
+In order to fetch data, such as created Clans, registered Profiles and so on, the GET request can be executed. In this API can be two types of the GET requests:
 
 1. Getting list of existing objects (Clans, Profiles)
 2. Getting detailed information about one particular object
