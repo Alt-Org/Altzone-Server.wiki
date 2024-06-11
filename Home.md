@@ -80,19 +80,20 @@ The response structure is the same as the request. It also has headers and a bod
 
 
 ### Parameters and queries
-The URL of request can contain parameters and queries. These are dynamic values of the URL, which are usually providing additional data for the requests.
+The URL of a request can contain parameters and queries. These are dynamic values of the URL, usually providing additional data for the requests.
 
-Parameter is a dynamic value on the end of the endpoint, but not after the query. For example /clan/651d5a500d067b29208403f7. Here on the end the Clan _id is added and if the GET request was made to that endpoint, the data about Clan with this _id is returned. In this API parameters are used only for specifying the _id of some object.
+A parameter is a dynamic value at the end of the endpoint, but not after the query. For example, /clan/651d5a500d067b29208403f7. Here, at the end, the Clan _id is added, and if a GET request is made to that endpoint, the data about the Clan with this _id is returned. In this API, parameters are used only for specifying the _id of some object.
 
-Query is a dynamic value, which is used usually for additional settings of the response. The query always starts with the question mark and put at the very end of the URL. Notice that it can not be placed in the middle of URL even before parameter. The query is a key-value pairs string, where these pairs are separated with '&'.
+A query is a dynamic value used usually for additional settings of the response. The query always starts with a question mark and is put at the very end of the URL. Notice that it cannot be placed in the middle of the URL, even before a parameter. The query is a string of key-value pairs, where these pairs are separated with '&'.
 
-Examples of valid query string:
+Examples of valid query strings:
+
 1. /clan?limit=10           one pair
 2. /clan?limit=10&sort=name two pairs (separated by &)
 3. /clan?desc               one pair (desc has no value, used with boolean values: if specified => true, if not => false)
-4. /clan?desc=              also correct form of previous
+4. /clan?desc=              also correct form of the previous
 
-Notice that all values in pairs are strings, this means that there are no need of adding "- or '- or `-symbols as they are treated as part of the value. 
+Notice that all values in pairs are strings, which means there is no need to add "- or '- or `-symbols, as they are treated as part of the value. 
 
 
 ### HTTP status codes
