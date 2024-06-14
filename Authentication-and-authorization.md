@@ -90,7 +90,7 @@ Also, it is good to have a fallback mechanism for each request in case the 401 e
 
 It is also worth mentioning that the typed-in user password should not be saved to the device memory, for example, for auto logging-in when the token expires. 
 
-### Authorization
+## Authorization
 Authorization is the process of identifying whether the logged-in user has permission for the request. It relies on successful authentication, which determines who is logged in. If there is any problem with authentication, the 401 error will be returned first. Only if the API can identify the logged-in user will it authorize (or not) the user's request. If the user does not have permission, the 403 error will be returned.
 
 In this API, the rule-based authorization approach is used. The API determines rules for each user individually, providing more flexibility compared to the role-based approach. The rules are predefined, and errors related to authorization should be prevented. For example, if a user is not an admin of the Clan and cannot delete the Clan, then the "Delete Clan" button should not be displayed for the user.
