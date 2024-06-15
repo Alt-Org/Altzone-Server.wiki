@@ -73,8 +73,8 @@ Using the "all" query results in all neighboring collections being returned. In 
 Neighboring collections can be seen from the ER diagram. Another approach is to make a GET request with the "all" query to see all neighboring collections. However, if no neighboring objects are found, nothing will be returned. Therefore, using the ER diagram is the best approach.
 
 
-## Searching, sorting and ordering
-The API offers ways to search for specific objects using the queries: "search", "sort", and "order".
+## Searching and sorting
+The API offers ways to search for specific objects and sort results using the queries: "search", "sort", and "desc".
 
 ### Search query
 The search query can contain multiple settings, with syntax similar to programming languages. If multiple search expressions are needed, each expression in the query must be separated by a semicolon.
@@ -89,13 +89,15 @@ For multiple expressions, such as finding gameCoins in the range from 2 to 5 (2 
 /clan?search=gameCoins>=2;AND;gameCoins<5
 ```
 
-For string type values, use double quotes. It is also possible to use a dot as a wildcard character, similar to regular expressions:
+For string type values, use double quotes. It is also possible to use a dot as a wildcard character, which represents one or more characters:
 ```
 /clan=search=name="my clan" //name equals exactly to "my clan"
 
 /clan=search=name="clan." //name starts with "clan"
 
 /clan=search=name=".clan" //name ends with "clan"
+
+/clan=search=name=".clan." //name contains "clan" in the middle
 ```
 
 Searching by multiple fields at once is also possible:
@@ -126,8 +128,25 @@ The search query for an input box could look as follows:
 It is good to optimize such queries. For example, if a user is inputting a Clan name at a rate of 1 character per second, and the response to such a search query can be returned only after 2 seconds, it makes sense to add some delay before making a search query. After each inputted character, a timer for 1-2 seconds can be set so that only when the user stops inputting text is the query sent. This can help avoid unnecessary requests to the API and reduce server load.
 
 
+### Sorting
+Sorting objects can be achieved using the "sort" and "desc" queries. The "sort" query specifies the field by which the objects will be sorted, while the "desc" query changes the sorting order to opposite:
+```
+/clan?sort=gameCoins //Sort Clans by gameCoins from smaller to larger
+/clan?sort=gameCoins&desc //Sort Clans by gameCoins from larger to smaller
+```
+
+It is also possible to sort the results by multiple fields by specifying field names separated by a comma. However, this is not recommended as the results might be hard to predict:
+```
+/clan?sort=gameCoins,playerCount //Sort Clans by gameCoins and playerCount
+```
+
+By default, the sorting order is ascending for numbers (from smaller to larger) and alphabetical for strings (from a to z).
 
 
+#### Combining sorting and searching
+Sorting can be applied alone or in combination with the search query. For example:
+```
+/clan?sort=gameCoins //Sort all Clans by gameCoins
 
-
-
+/clan?search=name="clan."&sort=gameCoins //Sort Clans by gameCoins, which name starts with "clan"
+```
