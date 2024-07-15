@@ -25,5 +25,5 @@ Contributors should follow these conventions in branch naming:
 
 ### Examples:
 
-- feature/authorization-for-clan-45 new feature for adding authorization rules, associated issue number 45
-- docs/swagger-for-stock-20 add documentation for /stock endpoint, associated issue number 20
+- ```feature/authorization-clan-45``` new feature for adding authorization rules, associated issue number 45
+- ```docs/swagger-stock-20``` add documentation for /stock endpoint, associated issue number 20
