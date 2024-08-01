@@ -17,11 +17,10 @@ Contributors should follow these conventions in branch naming:
 3. In the end there should be a number of the issue to which branch is connected to
 
 ### Possible branches/issues types:
-1. feature - new feature to be added (all issues with bug-label)
-2. change - change of existing functionality (all issues with change)
-3. refactor - refactoring existing code (all issues with refactor)
-4. fix - fixing some bug (all issues with bug-label)
-5. docs - updating docs (JSDocs, line comments, swagger etc.) (all issues with docs-label)
+1. feature - new feature to be added (all issues with feature label)
+2. change - change of existing functionality (all issues with change label)
+3. bug - fixing some bug (all issues with bug label)
+4. docs - updating some docs (JSDocs, line comments, swagger etc.) (all issues with docs label)
 
 ### Examples:
 
