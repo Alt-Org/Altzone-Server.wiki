@@ -1,4 +1,4 @@
-## Rules of dev process
+## Rules of the branches
 The development process should follow these rules:
 
 1. The dev branch is the first branch, where all PRs should go. Anybody can make a PR to this branch. All PRs and merges from this branch are going to be done to the main branch only.
