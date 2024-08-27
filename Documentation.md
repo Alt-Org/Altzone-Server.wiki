@@ -1,0 +1,18 @@
+## Database
+
+The database structure can be found as a [ER diagram here](https://github.com/Alt-Org/Altzone-Server?tab=readme-ov-file#db-schema)
+
+## API
+
+API is described in swagger file. The swagger is hosted [here](https://swagger.altzone.fi/). 
+But you can also read the swagger file straight from the repository [swagger folder](https://github.com/Alt-Org/Altzone-Server/blob/main/swagger/swagger.json), 
+it is 100% the latest version of the swagger.
+
+## Code examples
+
+There is an example endpoint containing the most used decorators, functions etc. as well as detailed explanations of Nest core concepts. 
+The code can be found from the [characterClass folder](https://github.com/Alt-Org/Altzone-Server/tree/main/src/characterClass). 
+It is advisable to use the code from this folder as example, since the code found in another folders might contain old and deprecated code.
+
+If you need to find an example of authorization rules, 
+the example rules for the [characterClass](https://github.com/Alt-Org/Altzone-Server/blob/main/src/authorization/rule/characterClassRules.ts) can be used.
