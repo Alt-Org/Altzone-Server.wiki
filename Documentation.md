@@ -5,7 +5,7 @@ The database structure can be found as a [ER diagram here](https://github.com/Al
 ## API
 
 API is described in swagger file. The swagger is hosted [here](https://swagger.altzone.fi/). 
-But you can also read the swagger file straight from the repository [swagger folder](https://github.com/Alt-Org/Altzone-Server/blob/main/swagger/swagger.json), 
+But you can also read the swagger file straight from the repository `dev` branch [swagger folder](https://github.com/Alt-Org/Altzone-Server/blob/dev/swagger/swagger.json), 
 it is 100% the latest version of the swagger.
 
 ## Code examples
