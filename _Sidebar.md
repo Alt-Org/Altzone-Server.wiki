@@ -1,6 +1,6 @@
 Client side docs (game and webpages teams):
 
-1. [Home](https://github.com/Alt-Org/Altzone-Server/wiki)
+1. [## Home](https://github.com/Alt-Org/Altzone-Server/wiki)
 2. [Authentication and authorization](https://github.com/Alt-Org/Altzone-Server/wiki/2.-Authentication-and-authorization)
 3. [Data fetching (GET requests)](https://github.com/Alt-Org/Altzone-Server/wiki/3.-Data-fetching-(GET-requests))
 
