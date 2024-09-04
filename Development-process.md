@@ -50,5 +50,6 @@ Please follow this workflow:
  - Press the _Reviewers_ and choose me MikhailDeriabin as a reviewer from the list
  - Press the _Assignees_ and choose your account from the list as well as mine MikhailDeriabin
  - Press the _Label_ and choose the same label as your Issue has
+ - If the Issue has a Milestone, press the _Milestone_ and choose the same milestone as the Issue has
  - Finally press the "Create pull request" button to publish your request
 - Wait for the code review from me. In case everything is ok, I will approve your pull request and the branch will be removed automatically and you can remove the branch from your local machine. Notice however, that if there will be any changes required, I will write a comment below the pull request about them. You should be able to see the notification of incoming message in the Notifications tab (very top of the GitHub page on the right hand side next to your profile photo). If any changes are required, just checkout the branch in your IDE, make changes and push them to the branch and changes will be added automatically to the pull request. 
