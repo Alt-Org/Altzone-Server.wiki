@@ -1,44 +1,43 @@
 The unit and integration tests should be written for each class in the API code, except for the controllers. Controllers should be tested using end-to-end tests.
 
-## Unit and integration tests
+## Unit and Integration Tests
 
-The main goal of a test is to check whenever a class or a function are actually doing what they suppose to do, or in other words meet the requirements described in a documentation, which can be for example JSDocs, Issue description or flow chart.
+The main goal of a test is to check whether a class or function is actually doing what it's supposed to do—in other words, to ensure it meets the requirements described in the documentation, which could be in formats like JSDocs, issue descriptions, or flowcharts.
 
-The tests should not test any implementation details and the black-box testing approach should be used.
+Tests should not verify implementation details, and the black-box testing approach should be used.
 
-Here is a good [video](https://www.youtube.com/watch?v=EZ05e7EMOLM&list=LL) explaining this testing methodology idea.
+Here is a helpful [video](https://www.youtube.com/watch?v=EZ05e7EMOLM&list=LL) explaining this testing methodology.
 
+### Testing Behavior
 
-### Testing a behavior
+As mentioned earlier, tests should focus only on what a particular method does. Most of the API code works directly or indirectly with the database (DB), making it difficult to create mocks for such classes. Not only is it challenging, but it also takes a lot of time and makes tests harder to read and maintain, as mocks introduce additional code that can often be avoided by using an actual DB.
 
-As it was mentioned before, the test should be aware only of what a particular method does. Most of the API code is working directly or indirectly with DB, which makes it hard to write mocks for such classes. It is not only hard, but also takes a lot of time and makes tests be hard to read and harder to maintain, because mocks introduce a lot of additional code, which can be avoided by using an actual DB. Therefore there are created a setup for an in-memory database, which offers a balance between speed of the tests and their writing complexity. The setup also contains a mechanism of removing all data from the DB after each test (not test suite, but each `it()` statement), so you should not worry about it.
+To address this, an in-memory database setup is provided, offering a balance between the speed of tests and the complexity of writing them. The setup also includes a mechanism to clear all data from the DB after each test (not the test suite, but each it() statement), so you don’t need to worry about data persistence.
 
-Here is a list of things to avoid or check during tests writing:
+Here are some guidelines to follow while writing tests:
 
-- You should not write any mocks, unless it is actually necessary. For example for some random number generators, timers, etc.
-- In case you are not practicing TDD, you should try not to look at the implementation of a method, but write a test based on the JSDocs only. If you are not able to understand how to write a test based on information from a JSDocs, it can be a sign that the JSDocs should be improved, since their main purpose is to describe the usage and behavior of a method.
-- Use test data builders and never couple the tests with code data classes, such as DTOs.
-- When a method makes some changes to DB, you should not only check the method return value, but make a DB call (via ORM, not code method) to approve that the changes were made to the DB.
+- Avoid writing mocks unless absolutely necessary (e.g., for random number generators, timers, etc.).
+- If you are not practicing TDD, try not to reference the method’s implementation while writing tests. Instead, base your tests on the JSDocs. If you find it difficult to write a test using only the JSDocs, it could be a sign that the documentation needs improvement since its primary purpose is to describe the usage and behavior of a method.
+- Use test data builders and avoid coupling your tests with code data classes like DTOs.
+- When a method modifies the DB, don’t just check the return value of the method. Also, make a DB call (via ORM, not the code method) to verify that the changes were successfully made in the DB.
 
+### Test Data Builders
 
-### Test data builders
+Tests often need to work with data. For example, when testing clan creation, you’ll need some clan data. In such cases, a test data builder class should be used. This class generates data for tests while allowing you to override any values as needed. This approach reduces test complexity and decouples the test from the code.
 
-The tests often need to use some data, for example for testing a clan creation, some clan data need to be used. In such cases the test data builder class must be used, which generates a data for such tests allowing however to override any value that you need. It is not only decrease test complexity, but decouples the test from the code. You can think of a situation, when there is a need to change a `CreateClanDto` class by adding a new property to it. In case all the `CreateClanDto` objects creations are hard coded, all of the tests where this object creation takes place, need to be changed. This is a test smell, that should be avoided. At the same time, if all data of this object is coming from one builder, then only its code need to be changed.
+Consider a scenario where the `CreateClanDto` class is modified by adding a new property. If the creation of `CreateClanDto` objects is hard-coded in the tests, every instance where this object is created will need to be updated. This is a test smell that should be avoided. However, if all the object data comes from a single builder, only the builder code needs to be updated.
 
-Test data builders should be placed to the same folder with according module to _data_ folder. For each data class required in tests one builder should be created. For all builders in the data folder a factory should be created with which these builders is easier to create in tests.
+Test data builders should be placed in the _data _ folder within the same directory as the corresponding module. For each data class required in the tests, a builder should be created. Additionally, a factory should be created for all builders in the _data _ folder to simplify their use in tests.
+Modules
 
-
-### Modules
-
-When a class need to be created in Nest, typically some dependencies must be injected first and it is hard to create a class manually using `new` keyword. Therefore a _modules_ folder contains all necessary setup for classes creation.
+When creating a class in Nest, some dependencies usually need to be injected first, making it difficult to manually instantiate the class using the `new` keyword. The modules folder contains all the necessary setup for creating classes.
 
 
 ### Test example
 
-Below is an example of a test suite with exmplanations
+Below is an example of a test suite with explanations
 
 ```ts
-
 // wrapper for a whole class under the test. Notice that it should contain the name of the class
 describe('ClanService test suite', () => {
     // block with some common for whole test suite variables
