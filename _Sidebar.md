@@ -9,6 +9,7 @@
 ## [Development process](https://github.com/Alt-Org/Altzone-Server/wiki/Development-process)
 ## [Branches](https://github.com/Alt-Org/Altzone-Server/wiki/Branches)
 ## [JSDocs](https://github.com/Alt-Org/Altzone-Server/wiki/JSDocs)
+## [Tests](https://github.com/Alt-Org/Altzone-Server/wiki/Tests)
 ## [Pull request check list](https://github.com/Alt-Org/Altzone-Server/wiki/Pull-request-check-list)
 ## [Documentation](https://github.com/Alt-Org/Altzone-Server/wiki/Documentation)
 ## [Files that should not be modified](https://github.com/Alt-Org/Altzone-Server/wiki/Files-that-should-not-be-modified)
