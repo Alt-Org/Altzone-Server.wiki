@@ -60,7 +60,7 @@ Example:
 
 ## Project flow
 
-The project consists of 2 weeks sprints. For each sprint a certain meetings are organized:
+The project consists of 2 week sprints. For each sprint a certain meetings are organized:
 
 1. Planning
 2. Sprint planning
