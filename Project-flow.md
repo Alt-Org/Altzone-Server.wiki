@@ -62,7 +62,7 @@ Example:
 
 The project consists of 2 week sprints. For each sprint a certain meetings are organized:
 
-1. Planning
+1. Story
 2. Sprint planning
 3. Sprint review
 
