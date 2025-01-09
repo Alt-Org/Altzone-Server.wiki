@@ -9,4 +9,4 @@ The console.log statements are allowed, for example if you with to print a throw
 
 Make sure that you are also making pull request to the `dev` branch not main.
 
-Make sure that you also do the pull request with [the instructions](https://github.com/Alt-Org/Altzone-Server/wiki/dev-Development-process#pull-request). 
+Make sure that you also do the pull request with [the instructions](https://github.com/Alt-Org/Altzone-Server/wiki/Git-and-git-flow). 
