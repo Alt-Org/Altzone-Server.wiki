@@ -13,7 +13,7 @@ Each role has its own responsibility.
 
 ### Product owner
 
-The product owner is responsible for providing user stories (=tasks) to the project backlog, determine what stories are the most important and conducting to meeting with a development team.
+The product owner is responsible for providing user stories (=tasks) to the project backlog, determine what stories are the most important and conducting to meetings with a development team.
 
 Since the API can be used by various teams of the company, where each team may have different vision and tasks to do for the backend team, it is not possible to assign the role to only one person. Instead of that these responsibilities are divided as follows:
 
