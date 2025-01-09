@@ -87,6 +87,6 @@ The goal of this meeting is:
 
 ### Sprint review
 
-On this meeting done work is presented by the development team for this sprint product owner, as well as some feedback from the product owner is collected. On this meeting at least product owner and scrum master mast be present, but ideally the whole development team as well.
+On this meeting done work is presented by the development team for this sprint product owner, as well as some feedback from the product owner is collected. On this meeting at least product owner and scrum master must be present, but ideally the whole development team as well.
 
 The purpose of the meeting is to check if there are any this sprint stories need to be changed and to inform the product owner of the work, what is done.
