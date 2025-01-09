@@ -6,6 +6,7 @@
 
 # API developers pages:
 
+## [Project flow](https://github.com/Alt-Org/Altzone-Server/wiki/Project-flow)
 ## [Git and git flow](https://github.com/Alt-Org/Altzone-Server/wiki/Git-and-git-flow)
 ## [Branches](https://github.com/Alt-Org/Altzone-Server/wiki/Branches)
 ## [JSDocs](https://github.com/Alt-Org/Altzone-Server/wiki/JSDocs)
