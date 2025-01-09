@@ -2,11 +2,15 @@
 
 The database structure can be found as a [ER diagram here](https://github.com/Alt-Org/Altzone-Server?tab=readme-ov-file#db-schema)
 
+
 ## API
 
-API is described in swagger file. The swagger is hosted [here](https://swagger.altzone.fi/). 
+API endpoints are described in a swagger file. The swagger is hosted [here](https://swagger.altzone.fi/). 
 But you can also read the swagger file straight from the repository `dev` branch [swagger folder](https://github.com/Alt-Org/Altzone-Server/blob/dev/swagger/swagger.json), 
 it is 100% the latest version of the swagger.
+
+The code API architecture diagram can be found [here](https://raw.githubusercontent.com/Alt-Org/Altzone-Server/refs/heads/main/doc/img/architecture/api_modules.svg).
+
 
 ## Code examples
 
@@ -16,3 +20,13 @@ It is advisable to use the code from this folder as example, since the code foun
 
 If you need to find an example of authorization rules, 
 the example rules for the [characterClass](https://github.com/Alt-Org/Altzone-Server/blob/main/src/authorization/rule/characterClassRules.ts) can be used.
+
+
+## API logic diagrams
+
+API has some complex processes and the logic of them can be found [here](https://github.com/Alt-Org/Altzone-Server/tree/main/doc/img)
+
+
+## Release notes
+
+The release notes, describing changes made in each API build, can be found [here](https://github.com/Alt-Org/Altzone-Server/tree/main/doc/release-notes) and swagger files of them [here](https://github.com/Alt-Org/Altzone-Server/tree/main/swagger/releases)
