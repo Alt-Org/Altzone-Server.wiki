@@ -16,3 +16,7 @@
 ## [Files that should not be modified](https://github.com/Alt-Org/Altzone-Server/wiki/Files-that-should-not-be-modified)
 ## [What to do if](https://github.com/Alt-Org/Altzone-Server/wiki/What-to-do-if)
 ## [Tools](https://github.com/Alt-Org/Altzone-Server/wiki/Tools)
+
+# API functionality
+
+## [Game testing sessions](https://github.com/Alt-Org/Altzone-Server/wiki/Game-testing-sessions)
