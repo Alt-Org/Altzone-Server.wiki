@@ -50,10 +50,10 @@ After initialization process the game starts as usual. All functionality should 
 
 During the testing session the group admin should be able to do the following:
 
-- Group admin can moderate chats of both clans, including seeing all messages and removing any of them.
+- Group admin can moderate the common chat, including seeing all messages and removing any of them.
 - Group admin should be able to see the progress of all daily tasks
-- Group admin should be able to remove tasks
-- Group admin should be able to create new tasks.
+- Group admin should be able to remove daily tasks.
+- Group admin should be able to create new daily tasks.
 - Group admin should be able to add a feedback about each task, which can be "like" or "dislike", as well as some optional message. This data will be saved and will not be removed.
 
 #### 4. Clearing testing session
