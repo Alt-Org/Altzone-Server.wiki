@@ -28,6 +28,7 @@ The requester with a valid group admin password can start a preparations for the
 
 - Group admin profile.
 - 2 clans, so that there can be two competing teams.
+- 1 common chat for both clans
 
 After box is created, the requester with the group password is becoming a group admin. 
 Following functionality should be available for the group admin in the preparation stage:
