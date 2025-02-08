@@ -55,6 +55,8 @@ During the testing session the group admin should be able to do the following:
 - Group admin should be able to remove daily tasks.
 - Group admin should be able to create new daily tasks.
 - Group admin should be able to add a feedback about each task, which can be "like" or "dislike", as well as some optional message. This data will be saved and will not be removed.
+- Group admin should be able to see all votings
+- Group admin should be able to remove any voting
 
 #### 4. Clearing testing session
 
