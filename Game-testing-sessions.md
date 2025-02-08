@@ -18,6 +18,8 @@ The testing flow can be divided into multiple stages:
 3. Testing session
 4. Clearing testing session
 
+These stages are also represented as a flow charts [here](https://github.com/Alt-Org/Altzone-Server/tree/dev/doc/img/testing_session)
+
 #### 1. Requesting a testing session
 
 A person who is interested in trying game out, should request a demo testing session from the company via email. Company representative decide whenever the request can be satisfied based on the authenticity of the requester and servers availability. If the request is approved the requester will get an email message containing a group admin password, which is required for initializing the testing session. By using this password the requester is able to proceed to the next stage. The group admin password is also used as an identifier of the requester and is stored by the company. At any point the group admin password can be invalidated by the company.
