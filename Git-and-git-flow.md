@@ -16,10 +16,36 @@ You can read here more about branches and their naming [here](https://github.com
 ## Pull request
 
 When the issue is done, that is the required changes in branch are done, a pull request to `dev` branch need to be created. 
-The pull request must contain a title, shortly describing what changes were done as well as on the end of the title the PR (so that they can be easily separated in the GitHub project).
-The pull request can contain also a description, which should be some extra information or any questions. 
-The extra information can be for example about what things was not done with explanation why, or any things that need to be noticed in your opinion by the reviewer.
-Make sure to put me (@MikhailDeriabin) as the _Reviewers_, as well as me and you as _Assignees_. Also put the label same as the issue label.
+The pull request must contain a title, shortly describing what changes were done as well as a description about the added feature.
+
+Make sure to put me (@MikhailDeriabin) as the _Reviewers_, as well as me and you as _Assignees_. Also put the PR as well as the label of the issue.
+
+### Pull request title
+
+Title of the PR is a short description of what has been added or changed. Notice that this title will go to the release notes for the next build, so it should be clear what the PR is about exactly without a context.
+
+### Pull request body
+
+PR must have a overall description of what has been added, as well as a change list with each small feature added or changed.
+
+### Pull request example
+
+_Title:_
+
+Added functionality for creating a new clan
+
+_Body:_
+
+Brief description
+
+Now it is possible to add a new clan to the DB by using /clan POST endpoint.
+
+Change list
+
+  - Added /clan POST endpoint that creates a new clan
+  - The /clan POST endpoint also creates a soul home for it
+  - The logged-in user becomes an admin of the clan
+
 
 ## Code review
 
