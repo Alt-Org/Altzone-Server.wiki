@@ -43,8 +43,6 @@ Below are tables with all the topics and their payloads implemented.
 
 #### Selling item
 
-#### Buying item
-
 | Topic | When | What | Payload example |
 | ----- | ---- | ---- | --------------- | 
 | /clan/67dee2c5ad0f5028e61d6380/voting/selling_item/new | One of the clan members want to sell an item | Data about the item, the player that willing to sell the item, and the voting data | `{"topic":"/clan/67dee2c5ad0f5028e61d6380/voting/67dee2c5ad0f5028e61d637e","status":"new","voting_id":"67dee2c5ad0f5028e61d637e","type":"selling_item","item":{"_id":"67dee2c5ad0f5028e61d6384","name":"ArmChair_Rakkaus","weight":10,"recycling":"Glass","qualityLevel":"common","unityKey":"key","status":"available","isFurniture":true,"price":120,"clan_id":"67dee2c5ad0f5028e61d6385"},"organizer":{"_id":"67dee2c5ad0f5028e61d6386","name":"player","points":20,"backpackCapacity":12,"uniqueIdentifier":"identifier","parentalAuth":null,"gameStatistics":null,"profile_id":"67dee2c5ad0f5028e61d6387","clan_id":"67dee2c5ad0f5028e61d6388","Clan":null,"CustomCharacter":[]}}` |
