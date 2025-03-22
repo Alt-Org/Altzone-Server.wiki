@@ -20,8 +20,24 @@ The notifications mechanism with topics structure and more built on the server c
 
 ## Supported MQTT topics
 
-Below is a table with all the topics and their payloads implemented.
+Below are tables with all the topics and their payloads implemented.
 
-| Topic | Payload example |
-| ----- | --------------- |
-|       |                 |
+### Daily tasks
+
+| Topic | When | What | Payload example |
+| ----- | ---- | ---- | --------------- | 
+| /player/67ded676fee629524e992e13/daily_task/win_battle/new | Task received / booked for player | Received / booked task | `{"_id":"67ded676fee629524e992e14","clan_id":"67ded676fee629524e992e15","player_id":"67ded676fee629524e992e16","type":"win_battle","title":{"fi":"Voita 10 pelia"},"amount":10,"amountLeft":10,"points":20,"coins":30,"startedAt":"2025-03-22T15:25:42.847Z","timeLimitMinutes":120}` |
+| /player/67ded888c689a5b610507b76/daily_task/win_battle/update | Player completes one of the task sub tasks, i.e. player won 1 game out of 10 | updated task data | `{"_id":"67ded888c689a5b610507b77","clan_id":"67ded888c689a5b610507b78","player_id":"67ded888c689a5b610507b79","type":"win_battle","title":{"fi":"Voita 10 pelia"},"amount":10,"amountLeft":9,"points":20,"coins":30,"startedAt":"2025-03-22T15:34:32.288Z","timeLimitMinutes":120}` |
+| /player/67ded96a2269db4ae9c1af10/daily_task/win_battle/end | Player completes all sub tasks | Completed task info | {"_id":"67ded96a2269db4ae9c1af11","clan_id":"67ded96a2269db4ae9c1af12","player_id":"67ded96a2269db4ae9c1af13","type":"win_battle","title":{"fi":"Voita 10 pelia"},"amount":10,"amountLeft":0,"points":20,"coins":30,"startedAt":"2025-03-22T15:38:18.856Z","timeLimitMinutes":120} |
+
+
+### Voting
+
+
+
+
+
+
+
+
+
