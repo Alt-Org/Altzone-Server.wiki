@@ -14,6 +14,7 @@
 ## [Tests](https://github.com/Alt-Org/Altzone-Server/wiki/Tests)
 ## [Pull request check list](https://github.com/Alt-Org/Altzone-Server/wiki/Pull-request-check-list)
 ## [Documentation](https://github.com/Alt-Org/Altzone-Server/wiki/Documentation)
+## [In-code swagger descriptions](https://github.com/Alt-Org/Altzone-Server/wiki/In%E2%80%90code-swagger-descriptions)
 ## [Files that should not be modified](https://github.com/Alt-Org/Altzone-Server/wiki/Files-that-should-not-be-modified)
 ## [What to do if](https://github.com/Alt-Org/Altzone-Server/wiki/What-to-do-if)
 ## [Tools](https://github.com/Alt-Org/Altzone-Server/wiki/Tools)
