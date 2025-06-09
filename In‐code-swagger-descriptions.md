@@ -4,7 +4,7 @@ Swagger description for API endpoints is generated from API code. The generation
 
 Developer that changes an endpoint or adding a new one is responsible for writing the swagger description for it. When you are writing the description keep in mind that the main reader of it is client side developer from other team. This means that you should avoid using to technical descriptions if not necessary or refer to some internals of the API. If it is necessary to describe a technical implementation, it is good to add some links to external resources if any exists, although not necessary.
 
-When you are changing or adding a new endpoint, you should also mark this endpoint as changed with a `@SwaggerTags()` decorator, where should be to tags: release tag (will change every sprint) and the tag of the controller. It must be under the JSDocs, best place is under the `@ApiResponseDescription()` decorator.
+When you are changing or adding a new endpoint, you should also mark this endpoint as changed with a `@SwaggerTags()` decorator, where should be two tags: release tag (will change every sprint) and the tag of the controller. It must be under the JSDocs, best place is under the `@ApiResponseDescription()` decorator.
 
 For example a _/clan GET_ endpoint was changed:
 
