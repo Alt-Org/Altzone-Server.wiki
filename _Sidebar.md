@@ -4,6 +4,7 @@
 ## [Authentication and authorization](https://github.com/Alt-Org/Altzone-Server/wiki/2.-Authentication-and-authorization)
 ## [Data fetching (GET requests)](https://github.com/Alt-Org/Altzone-Server/wiki/3.-Data-fetching-(GET-requests))
 ## [Notifications](https://github.com/Alt-Org/Altzone-Server/wiki/Notifications)
+## [Chat](https://github.com/Alt-Org/Altzone-Server/wiki/Chat)
 
 # API developers pages:
 
