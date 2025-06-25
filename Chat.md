@@ -1,42 +1,58 @@
-# Altzone Chat WebSocket API – Client Integration Guide
+# Altzone Chat WebSockets API – Client Integration Guide
 
 ## Overview
 
-The Altzone chat system uses WebSockets for real-time messaging. Clients connect to the `/ws/chat` endpoint using JWT authentication. The API supports both global and clan chat, including message sending and reactions.
+The Altzone chat system uses WebSockets protocol for real-time messaging. The `/ws/chat` endpoint provides the chat functionality. 
+
+The API supports both global and clan chats, including message sending and reactions. All data description that each message contains can be found from swagger for _/chat_ endpoints.
+
+Notice that the chats has also history, that can be obtained via HTTP endpoints, which are described in the swagger.
 
 ---
 
-## 1. WebSocket Connection
+## 1. Connecting to chat via Web Sockets
 
-**Endpoint:**  
-```
-ws://<SERVER_HOST>:<PORT>/ws/chat
+**URL:**
+```ts
+wss://altzone.fi/api/ws/chat //production version
+wss://devapi.altzone.fi/ws/chat //dev version
+wss://devapi.altzone.fi/latest-release/ws/chat //latest release version
 ```
 
-**Authentication:**  
-- JWT token is **required** (same token as for api calls).
-- Pass the token as a query parameter:  
-  `ws://<SERVER_HOST>:<PORT>/ws/chat?token=<JWT_TOKEN>`
-- Or as an `Authorization` header:  
-  `Authorization: Bearer <JWT_TOKEN>`
+**Authentication** 
+
+JWT token is **required**, which is the same token as for "normal" (HTTP) API calls. You can provide it with two methods:
+
+  - Pass the token as a query parameter:  
+   `wss://altzone.fi/api/ws/chat?token=<JWT_TOKEN>`
+  - Or as an `Authorization` header:  
+   `Authorization: Bearer <JWT_TOKEN>`
 
 If authentication fails, the connection will be rejected.
 
----
-
-## 2. Connection Flow
-
-1. **Connect** to the WebSocket endpoint with a valid JWT.
-2. On connection, the server will:
-   - Validate the token.
-   - Attach user info to the connection.
-   - Automatically join the user to their clan and the global chat rooms.
+When connection was successful, the following will happen:
+  - Attach user info to the connection.
+  - Automatically join the user to their clan and the global chat rooms.
 
 ---
 
-## 3. Message Types
+## 2. Message Types
+
+The information sent to the chat consists of two pieces:
+
+- event, or what has happen. It determines the content of the data, so that different events expects different data.
+- data, the information itself
+
+At the moment there can be sent two types of information:
+
+- message
+- reaction to a message
+
+Below are detailed examples of all possible events. 
 
 ### a. Clan Chat
+
+Event names starts from "clanMessage".
 
 - **Send a message:**  
   Payload:
@@ -64,6 +80,8 @@ If authentication fails, the connection will be rejected.
 
 ### b. Global Chat
 
+Event names starts from "globalMessage".
+
 - **Send a message:**  
   Payload:
   ```json
@@ -90,10 +108,16 @@ If authentication fails, the connection will be rejected.
 
 ---
 
-## 4. Receiving Messages
+## 3. Receiving Messages
 
-- All chat messages and reactions are broadcast to all connected clients in the relevant room (clan or global).
-- The server will send messages in a format similar to:
+All chat new messages and reactions to them are broadcasted to all connected clients in the relevant room (clan or global). That means that all the clients connected to a chat will get all of the updates.
+
+The information sent will contain the following pieces:
+- chat, chat type can be "clan" or "global"
+- event, or what happen, can be "newMessage" or "newReacion"
+- message, the updated message
+
+The API will send messages in a json format:
   ```json
   {
     "chat": "clan", // or "global"
@@ -115,14 +139,14 @@ If authentication fails, the connection will be rejected.
 
 ---
 
-## 5. Disconnection & Room Management
+## 4. Disconnection & Room Management
 
 - On disconnect, the user is removed from all chat rooms.
 - If a user leaves a clan, the server should be notified to remove them from the clan chat room.
 
 ---
 
-## 6. Error Handling
+## 5. Error Handling
 
 - If an error occurs (e.g., invalid token, missing fields), the server may send an error message:
   ```json
@@ -149,10 +173,10 @@ If authentication fails, the connection will be rejected.
 
 ---
 
-## 7. Example Usage (JavaScript)
+## 6. Example Usage (JavaScript)
 
 ```javascript
-const ws = new WebSocket('ws://<SERVER_HOST>:<PORT>/ws/chat?token=<JWT_TOKEN>');
+const ws = new WebSocket('wss://<SERVER_HOST>/ws/chat?token=<JWT_TOKEN>');
 
 ws.onopen = () => {
   ws.send(JSON.stringify({
@@ -169,7 +193,7 @@ ws.onmessage = (msg) => {
 
 ---
 
-## 8. Notes
+## 7. Notes
 
 - Replace `<SERVER_HOST>`, `<PORT>`, and `<JWT_TOKEN>` with actual values.
 - All payloads must be sent as JSON.
