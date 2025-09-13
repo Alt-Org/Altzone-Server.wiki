@@ -124,6 +124,11 @@ The API will send messages in a json format:
     "event": "newReaction",
     "message": {
       "_id": "<MESSAGE_ID>",
+      "clan_id": "<CLAN_ID>",
+      "sender": {
+        "_id": "<PLAYER_ID>",
+        "name": "<PLAYER_NAME>",
+        "avatar": "<PLAYER_AVATAR>",
       "content": "Wadup globalz",
       "type": "global",
       "reactions": [
