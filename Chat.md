@@ -128,7 +128,7 @@ The API will send messages in a json format:
       "sender": {
         "_id": "<PLAYER_ID>",
         "name": "<PLAYER_NAME>",
-        "avatar": "<PLAYER_AVATAR>",
+        "avatar": {<PLAYER_AVATAR>},
       "content": "Wadup globalz",
       "type": "global",
       "reactions": [
