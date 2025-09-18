@@ -72,7 +72,7 @@ Event names starts from "clanMessage".
   {
     "event": "clanMessageReaction",
     "data": {
-      "messageId": "<MESSAGE_ID>",
+      "message_id": "<MESSAGE_ID>",
       "emoji": "🔥"
     }
   }
@@ -100,7 +100,7 @@ Event names starts from "globalMessage".
   {
     "event": "globalMessageReaction",
     "data": {
-      "messageId": "<MESSAGE_ID>",
+      "message_id": "<MESSAGE_ID>",
       "emoji": "👍"
     }
   }
