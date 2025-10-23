@@ -49,7 +49,8 @@ Below are tables with all the topics and their payloads implemented.
 | /clan/67dee4a9b8100b2ab4111406/voting/selling_item/update | Some of the players have voted | Data about the item, the player that willing to sell the item, and the voting data | `{"topic":"/clan/67dee4a9b8100b2ab4111406/voting/67dee4a9b8100b2ab4111404","status":"update","voting_id":"67dee4a9b8100b2ab4111404","type":"selling_item","item":{"_id":"67dee4a9b8100b2ab411140a","name":"ArmChair_Rakkaus","weight":10,"recycling":"Glass","qualityLevel":"common","unityKey":"key","status":"available","isFurniture":true,"price":120,"clan_id":"67dee4a9b8100b2ab411140b"},"voter":{"_id":"67dee4a9b8100b2ab411140c","name":"player","points":20,"backpackCapacity":12,"uniqueIdentifier":"identifier","parentalAuth":null,"gameStatistics":null,"profile_id":"67dee4a9b8100b2ab411140d","clan_id":"67dee4a9b8100b2ab411140e","Clan":null,"CustomCharacter":[]}}` |
 | /clan/67dee567c34dc94aa4f09273/voting/selling_item/end | Voting has ended | Min amount of clan members has voted | `{"topic":"/clan/67dee567c34dc94aa4f09273/voting/67dee567c34dc94aa4f09271","status":"end","voting_id":"67dee567c34dc94aa4f09271","type":"selling_item","item":{"_id":"67dee567c34dc94aa4f09277","name":"ArmChair_Rakkaus","weight":10,"recycling":"Glass","qualityLevel":"common","unityKey":"key","status":"available","isFurniture":true,"price":120,"clan_id":"67dee567c34dc94aa4f09278"}}` |
 
+### Jukebox
 
-
-
-
+| Topic | When | What | Payload example |
+| ----- | ---- | ---- | --------------- | 
+| /clan/67ded676fee629524e992e13/jukebox/song/update | New song starts to play | New song | `{"topic":"/clan/68e7777139519eaf400a0e3d/jukebox/song/update","song":{"songId":"67dee567c34dc94aa4f09277","startedAt":1761207021502}}` |
