@@ -2,6 +2,21 @@
 
 The database structure can be found as a [ER diagram here](https://github.com/Alt-Org/Altzone-Server?tab=readme-ov-file#db-schema)
 
+## Database Standards (Encoding & Collation)
+### 1. Character Set (UTF-8 vs utf8mb4)
+* **Standard:** Full 4-byte UTF-8.
+* **Details:** We use MongoDB, which natively stores all strings in BSON UTF-8. This is functionally equivalent to MySQL's `utf8mb4`.
+* **Capability:** The system supports all Unicode characters, including emojis and special symbols, without extra configuration or risk of data loss.
+
+### 2. Collation (Sorting Rules)
+* **Standard:** Simple Binary Comparison (Default).
+* **Behavior:** Sorting is based on character code points. Note that:
+    * Sorting is **case-sensitive** (A-Z comes before a-z).
+    * International characters (like Finnish/Swedish **å, ä, ö**) will sort *after* the letter **z**.
+* **Localized Sorting:** For features requiring specific linguistic sorting, developers must explicitly implement a collation object in the Mongoose query:
+    ```typescript
+    { locale: 'fi', strength: 2 }
+    ```
 
 ## API
 
