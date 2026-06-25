@@ -20,37 +20,278 @@ The notifications mechanism with topics structure and more built on the server c
 
 ## Supported MQTT topics
 
-Below are tables with all the topics and their payloads implemented.
-
-### Daily tasks
-
-| Topic | When | What | Payload example |
-| ----- | ---- | ---- | --------------- | 
-| /player/67ded676fee629524e992e13/daily_task/win_battle/new | Task received / booked for player | Received / booked task | `{"_id":"67ded676fee629524e992e14","clan_id":"67ded676fee629524e992e15","player_id":"67ded676fee629524e992e16","type":"win_battle","title":{"fi":"Voita 10 pelia"},"amount":10,"amountLeft":10,"points":20,"coins":30,"startedAt":"2025-03-22T15:25:42.847Z","timeLimitMinutes":120}` |
-| /player/67ded888c689a5b610507b76/daily_task/win_battle/update | Player completes one of the task sub tasks, i.e. player won 1 game out of 10 | Updated task data | `{"_id":"67ded888c689a5b610507b77","clan_id":"67ded888c689a5b610507b78","player_id":"67ded888c689a5b610507b79","type":"win_battle","title":{"fi":"Voita 10 pelia"},"amount":10,"amountLeft":9,"points":20,"coins":30,"startedAt":"2025-03-22T15:34:32.288Z","timeLimitMinutes":120}` |
-| /player/67ded96a2269db4ae9c1af10/daily_task/win_battle/end | Player completes all sub tasks | Completed task data | {"_id":"67ded96a2269db4ae9c1af11","clan_id":"67ded96a2269db4ae9c1af12","player_id":"67ded96a2269db4ae9c1af13","type":"win_battle","title":{"fi":"Voita 10 pelia"},"amount":10,"amountLeft":0,"points":20,"coins":30,"startedAt":"2025-03-22T15:38:18.856Z","timeLimitMinutes":120} |
-
-
-### Voting
-
-#### Buying item
-
-| Topic | When | What | Payload example |
-| ----- | ---- | ---- | --------------- | 
-| /clan/67dee2c5ad0f5028e61d6380/voting/buying_item/new | One of the clan members book an item from a flea market and want to buy it | Data about the item, the player that booked the item, and the voting data | `{"topic":"/clan/67dee2c5ad0f5028e61d6380/voting/67dee2c5ad0f5028e61d637e","status":"new","voting_id":"67dee2c5ad0f5028e61d637e","type":"buying_item","item":{"_id":"67dee2c5ad0f5028e61d6384","name":"ArmChair_Rakkaus","weight":10,"recycling":"Glass","qualityLevel":"common","unityKey":"key","status":"available","isFurniture":true,"price":120,"clan_id":"67dee2c5ad0f5028e61d6385"},"organizer":{"_id":"67dee2c5ad0f5028e61d6386","name":"player","points":20,"backpackCapacity":12,"uniqueIdentifier":"identifier","parentalAuth":null,"gameStatistics":null,"profile_id":"67dee2c5ad0f5028e61d6387","clan_id":"67dee2c5ad0f5028e61d6388","Clan":null,"CustomCharacter":[]}}` |
-| /clan/67dee4a9b8100b2ab4111406/voting/buying_item/update | Some of the players have voted | Data about the item, the player that booked the item, and the voting data | `{"topic":"/clan/67dee4a9b8100b2ab4111406/voting/67dee4a9b8100b2ab4111404","status":"update","voting_id":"67dee4a9b8100b2ab4111404","type":"buying_item","item":{"_id":"67dee4a9b8100b2ab411140a","name":"ArmChair_Rakkaus","weight":10,"recycling":"Glass","qualityLevel":"common","unityKey":"key","status":"available","isFurniture":true,"price":120,"clan_id":"67dee4a9b8100b2ab411140b"},"voter":{"_id":"67dee4a9b8100b2ab411140c","name":"player","points":20,"backpackCapacity":12,"uniqueIdentifier":"identifier","parentalAuth":null,"gameStatistics":null,"profile_id":"67dee4a9b8100b2ab411140d","clan_id":"67dee4a9b8100b2ab411140e","Clan":null,"CustomCharacter":[]}}` |
-| /clan/67dee567c34dc94aa4f09273/voting/buying_item/end | Voting has ended | Min amount of clan members has voted | `{"topic":"/clan/67dee567c34dc94aa4f09273/voting/67dee567c34dc94aa4f09271","status":"end","voting_id":"67dee567c34dc94aa4f09271","type":"buying_item","item":{"_id":"67dee567c34dc94aa4f09277","name":"ArmChair_Rakkaus","weight":10,"recycling":"Glass","qualityLevel":"common","unityKey":"key","status":"available","isFurniture":true,"price":120,"clan_id":"67dee567c34dc94aa4f09278"}}` |
-
-#### Selling item
-
-| Topic | When | What | Payload example |
-| ----- | ---- | ---- | --------------- | 
-| /clan/67dee2c5ad0f5028e61d6380/voting/selling_item/new | One of the clan members want to sell an item | Data about the item, the player that willing to sell the item, and the voting data | `{"topic":"/clan/67dee2c5ad0f5028e61d6380/voting/67dee2c5ad0f5028e61d637e","status":"new","voting_id":"67dee2c5ad0f5028e61d637e","type":"selling_item","item":{"_id":"67dee2c5ad0f5028e61d6384","name":"ArmChair_Rakkaus","weight":10,"recycling":"Glass","qualityLevel":"common","unityKey":"key","status":"available","isFurniture":true,"price":120,"clan_id":"67dee2c5ad0f5028e61d6385"},"organizer":{"_id":"67dee2c5ad0f5028e61d6386","name":"player","points":20,"backpackCapacity":12,"uniqueIdentifier":"identifier","parentalAuth":null,"gameStatistics":null,"profile_id":"67dee2c5ad0f5028e61d6387","clan_id":"67dee2c5ad0f5028e61d6388","Clan":null,"CustomCharacter":[]}}` |
-| /clan/67dee4a9b8100b2ab4111406/voting/selling_item/update | Some of the players have voted | Data about the item, the player that willing to sell the item, and the voting data | `{"topic":"/clan/67dee4a9b8100b2ab4111406/voting/67dee4a9b8100b2ab4111404","status":"update","voting_id":"67dee4a9b8100b2ab4111404","type":"selling_item","item":{"_id":"67dee4a9b8100b2ab411140a","name":"ArmChair_Rakkaus","weight":10,"recycling":"Glass","qualityLevel":"common","unityKey":"key","status":"available","isFurniture":true,"price":120,"clan_id":"67dee4a9b8100b2ab411140b"},"voter":{"_id":"67dee4a9b8100b2ab411140c","name":"player","points":20,"backpackCapacity":12,"uniqueIdentifier":"identifier","parentalAuth":null,"gameStatistics":null,"profile_id":"67dee4a9b8100b2ab411140d","clan_id":"67dee4a9b8100b2ab411140e","Clan":null,"CustomCharacter":[]}}` |
-| /clan/67dee567c34dc94aa4f09273/voting/selling_item/end | Voting has ended | Min amount of clan members has voted | `{"topic":"/clan/67dee567c34dc94aa4f09273/voting/67dee567c34dc94aa4f09271","status":"end","voting_id":"67dee567c34dc94aa4f09271","type":"selling_item","item":{"_id":"67dee567c34dc94aa4f09277","name":"ArmChair_Rakkaus","weight":10,"recycling":"Glass","qualityLevel":"common","unityKey":"key","status":"available","isFurniture":true,"price":120,"clan_id":"67dee567c34dc94aa4f09278"}}` |
+Below are presented all the currently implemented topics (more to come).
 
 ### Jukebox
 
-| Topic | When | What | Payload example |
-| ----- | ---- | ---- | --------------- | 
-| /clan/67ded676fee629524e992e13/jukebox/song/update | New song starts to play | New song | `{"topic":"/clan/68e7777139519eaf400a0e3d/jukebox/song/update","song":{"songId":"67dee567c34dc94aa4f09277","startedAt":1761207021502}}` |
+#### 1. Song Update Notification
+
+**Topic URL:** `/clan/{clanId}/jukebox/song/update`
+
+Where:
+
+- {clandId} represents the clanId
+
+**When triggers**
+- player adds a song to an empty Jukebox, it starts playing immediately
+- the current song finishes playing and the next song is pulled from the queue
+
+**Payload example**
+
+```
+{
+  topic: `/clan/7a019315ee393ee3d344e197/jukebox/song/update`,
+  song: {
+    songId: "67dee567c34dc94aa4f09277", // Client-side identifier for the song
+    startedAt: 1761207021503            // timestamp in milliseconds
+  }
+}
+```
+
+**Subscription:** /clan/{clanId}/jukebox/song/update
+
+#### 2. Playlist Update Notification
+
+**Topic URL:** `/clan/{clanId}/jukebox/playlist/update`
+
+**When triggers**
+
+- a player adds a new song (it is either appended to the queue or becomes the current song)
+- a song starts playing (updating the queue and the current playing song)
+- a player removes a song they added from the queue
+- the last song finishes playing, clearing the playlist
+
+**Payload example**
+
+```
+{
+  topic: "/clan/7a019315ee393ee3d344e197/jukebox/playlist/update",
+  playlist: {
+    clanId: "68e7777139519eaf400a0e3d",
+    currentSong: {
+      id: "67dee567c34dc94aa4f09275",
+      songId: "67dee567c34dc94aa4f09277",
+      songDurationSeconds: 123,
+      playerId: "6a043d92aaacc61e8681495a",
+      startedAt: 1761207021503
+    },
+    songQueue: [
+      {
+        id: "67dee567c34dc94aa4f09271",
+        songId: "67dee567c34dc94aa4f09277",
+        songDurationSeconds: 123,
+        playerId: "6a043d92aaacc61e8681495a"
+      }
+    ]
+  }
+}
+```
+
+**Subscription:** /clan/${clanId}/jukebox/playlist/update
+
+### Voting
+
+**Topic URL:** `/clan/{clanId}/voting/{votingType}/{status}`
+
+Where:
+
+- `{clanId}` is `voting.organizer.clan_id`
+- `{votingType}` is one value from `VotingType`
+- `{status}` is one of `new`, `update`, `end`
+
+Current voting types:
+
+- `flea_market_sell_item`
+- `flea_market_buy_item`
+- `change_item_price`
+- `shop_buy_item`
+- `set_clan_role`
+- `clan_governance_update`
+
+**When triggers**
+
+- when a new voting begins
+- when voting is updated (a new vote is given)
+- when voting is completed
+- if there's an error in voting
+
+**Payload**
+
+All voting notifications use this payload shape:
+
+```
+{
+  topic: `/clan/${clanId}/voting/${votingId}`,
+  status: 'new' | 'update' | 'end',
+  voting_id: string,
+  type: VotingType,
+  entity: unknown,
+  organizer?: PlayerDto,
+  voter?: PlayerDto,
+  votes?: Vote[],
+  endedAt?: Date
+}
+```
+
+Recommended frontend flow:
+
+1. Subscribe to `/clan/{clanId}/voting/+/+`.
+2. Use `payload.status` to route lifecycle behavior.
+3. Use `payload.voting_id` as the stable voting id.
+4. Use `payload.type` to narrow `payload.entity`.
+5. Treat `payload.topic` as the voting-instance channel/id:
+   `/clan/{clanId}/voting/{votingId}`.
+
+`payload.topic` is a voting-instance identifier for the frontend. It is not the
+MQTT broker topic. The MQTT broker topic remains
+`/clan/{clanId}/voting/{votingType}/{status}`.
+
+### Daily tasks
+
+**Topic URLs:**
+
+```
+Method               | MQTT topic path                                   | Description                                    | Payload
+-------------------------------------------------------------------------------------------------------------------------------------------
+taskReceived         | /player/{player_id}/daily_task/{task_type}/new    | Player got new daily task.                     | TTask
+taskUpdated          | /player/{player_id}/daily_task/{task_type}/update | Daily task was advanced (some part of a task). | TTask
+taskError            | /player/{player_id}/daily_task/{task_type}/error  | Error in task.                                 | APIError
+taskCompleted        | /player/{player_id}/daily_task/{task_type}/end    | Player completed a task.                       | TTask
+taskCompletedForClan | /clan/{clan_id}/daily_task/{task_type}/end        | Member of a clan completed a clan's task       | { task: TTask, completedByPlayerId: string }`
+milestoneReached     | /clan/{clan_id}/daily_task/milestone/update       | A clan achieved new milestone                  | { task: TTask, completedByPlayerId: string, reachedMilestones: number[] }
+```
+
+Where {task_type} is a task from the following enum:
+
+- [https://github.com/Alt-Org/Altzone-Server/blob/main/src/dailyTasks/enum/serverTaskName.enum.ts](`serverTaskName.enum.ts`)
+
+**When triggers**
+
+- when a player successfully reserves a new daily task from the clan's available tasks
+- when a player progresses in reserved task (e.g. increments progress but does not finish it yet)
+- if an error occurs during task execution or validation
+- when player's task is fully completed (`amountLeft` reaches `0`)
+- when a clan member successfully completes an active task
+- when clan's progression milestones are unlocked as a result of completing a daily task
+
+**Payload examples**
+
+- reserveTask:
+
+```
+{
+  "task": {
+    "_id": "665af23e5e982f0013aa334b",
+    "clan_id": "665af23e5e982f0013aa1122",
+    "player_id": "665af23e5e982f0013aa4455",
+    "title": { "fi": "Kirjoita klaanichattiin viesti" },
+    "type": "write_chat_message_clan",
+    "points": 50,
+    "coins": 100,
+    "startedAt": "2026-06-08T07:44:24.000Z",
+    "amount": 1,
+    "amountLeft": 0,
+    "timeLimitMinutes": 2
+  },
+  "completedByPlayerId": "665af23e5e982f0013aa4455"
+}
+```
+
+- a milestone reached:
+
+```
+{
+  "task": {
+    "_id": "665af23e5e982f0013aa334b",
+    "clan_id": "665af23e5e982f0013aa1122",
+    "player_id": "665af23e5e982f0013aa4455",
+    "title": { "fi": "Kirjoita klaanichattiin viesti" },
+    "type": "write_chat_message_clan",
+    "points": 50,
+    "coins": 100,
+    "startedAt": "2026-06-08T07:44:24.000Z",
+    "amount": 1,
+    "amountLeft": 0,
+    "timeLimitMinutes": 2
+  },
+  "completedByPlayerId": "665af23e5e982f0013aa4455",
+  "reachedMilestones": [1, 2] // List of milestones reached
+}
+```
+
+- error case:
+
+```
+{
+  "name": "APIError",
+  "reason": "Unexpected error",
+  "statusCode": 500,
+  "message": "Error description",
+  "field": null,
+  "value": null,
+  "additional": null
+}
+```
+
+- successfully completed task:
+
+```
+{
+  "task": {
+    "_id": "665af23e5e982f0013aa334b",
+    "clan_id": "665af23e5e982f0013aa1122",
+    "player_id": "665af23e5e982f0013aa4455",
+    "title": { "fi": "Kirjoita klaanichattiin viesti" },
+    "type": "write_chat_message_clan",
+    "points": 50,
+    "coins": 100,
+    "startedAt": "2026-06-08T07:44:24.000Z",
+    "amount": 1,
+    "amountLeft": 0,
+    "timeLimitMinutes": 2
+  },
+  "completedByPlayerId": "665af23e5e982f0013aa4455"
+}
+```
+
+#### Recommended Frontend Handling
+
+1. **Subscriptions**:
+   - Subscribe to `/player/{playerId}/daily_task/+/+` on player profile/app initialization.
+   - Subscribe to `/clan/{clanId}/daily_task/+/+` upon entering the clan lobby or relevant dashboard.
+
+2. **Personal HUD & Notifications**:
+   - On `/new`, add the task to the player's active daily task slot.
+   - On `/update`, animate the task's progress bar in the UI.
+   - On `/end`, trigger a completion celebration/reward overlay and clear the active task slot.
+
+3. **Clan Activity Feed**:
+   - On `/clan/{clanId}/daily_task/{taskType}/end`, display a notification in the clan feed (e.g., "User X completed a task!").
+   - On `/clan/{clanId}/daily_task/milestone/update`, update the clan progression progress bar and show milestone-unlocked popups.
+   
+### Changes in clan status
+
+**Topic URL:** `/clan/{clanId}/member/{event}`
+
+Where:
+- `clanId` is the MongoDB id of the clan
+- event is `join` or `leave`
+
+**When triggers**
+
+- when a new member joins a clan
+- when a member leaves a clan
+- when a member is removed from a clan
+
+**Payload example:** (join)
+
+```
+{
+  "topic": "/clan/6a19adf07c176746090d52a1/member/join",
+  "playerId": "6a19adf07c176746090d52a2",
+  "event": "join",
+  "ts": 1719320000000
+}
+```
+
+**Subscription:** /clan/{clanId}/member/+
