@@ -163,7 +163,7 @@ milestoneReached     | /clan/{clan_id}/daily_task/milestone/update       | A cla
 
 Where {task_type} is a task from the following enum:
 
-- (https://github.com/Alt-Org/Altzone-Server/blob/main/src/dailyTasks/enum/serverTaskName.enum.ts)[`serverTaskName.enum.ts`]
+- [`serverTaskName.enum.ts`](https://github.com/Alt-Org/Altzone-Server/blob/main/src/dailyTasks/enum/serverTaskName.enum.ts)
 
 **When triggers**
 
