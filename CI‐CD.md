@@ -28,7 +28,7 @@ We are also using self-hosted codecov service, which allows us to store code cov
     - _Scan image for vulnerabilities_ - check if the build image has vulnerabilities that can be fixed with Trivy scanner. It will not block CI/CD if any found.
     - _Upload vulnerabilities to summary tab_ - vulnerabilities will be listed in the action run Summary tab.
     - _Convert scan results to SARIF format_ - required for the next step
-    - _Upload vulnerabilities to Security tab_ - vulnerabilities can be found in repo Security and quality tab 
+    - _Upload vulnerabilities to Security tab_ - vulnerabilities can be found in repo [Security and quality tab](https://github.com/Alt-Org/Altzone-Server/security/code-scanning?query=is%3Aopen+branch%3Adev) 
 
 3. Notify server about new image build - runs only on pushes (including merges) to dev/main/prod branches
 
