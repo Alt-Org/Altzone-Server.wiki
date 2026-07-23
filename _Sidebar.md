@@ -11,7 +11,7 @@
 ## [Project flow](https://github.com/Alt-Org/Altzone-Server/wiki/Project-flow)
 ## [Git and git flow](https://github.com/Alt-Org/Altzone-Server/wiki/Git-and-git-flow)
 ## [Branches](https://github.com/Alt-Org/Altzone-Server/wiki/Branches)
-## [CI/CD](https://github.com/Alt-Org/Altzone-Server/wiki/CI---CD)
+## [CI/CD](https://github.com/Alt-Org/Altzone-Server/wiki/CI-CD)
 ## [JSDocs](https://github.com/Alt-Org/Altzone-Server/wiki/JSDocs)
 ## [Tests](https://github.com/Alt-Org/Altzone-Server/wiki/Tests)
 ## [Pull request check list](https://github.com/Alt-Org/Altzone-Server/wiki/Pull-request-check-list)
