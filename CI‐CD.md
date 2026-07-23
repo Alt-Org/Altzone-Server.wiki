@@ -26,7 +26,7 @@ We are also using self-hosted codecov service, which allows us to store code cov
     - _Log in to Docker Hub_ - logging-in to docker hub via username and token
     - _Build and push image_ - build image from Dockerfile in the root folder and push it with two tags: branch_name-latest and branch_name-gh_actions_run_number
     - _Scan image for vulnerabilities_ - check if the build image has vulnerabilities that can be fixed with Trivy scanner. It will not block CI/CD if any found.
-    - _Upload vulnerabilities to summary tab_ - vulnerabilities will be listed in the action run Summary tab.
+    - _Upload vulnerabilities to summary tab_ - vulnerabilities will be listed in the action run Summary tab, i.e. [here](https://github.com/Alt-Org/Altzone-Server/actions/runs/29941713722).
     - _Convert scan results to SARIF format_ - required for the next step
     - _Upload vulnerabilities to Security tab_ - vulnerabilities can be found in repo [Security and quality tab](https://github.com/Alt-Org/Altzone-Server/security/code-scanning?query=is%3Aopen+branch%3Adev) 
 
